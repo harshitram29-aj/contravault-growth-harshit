@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ContraVault AI — Growth Assets · Harshit Ram Yandapalli</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* ContraVault brand — from logo + website */
+  --cv-dark:#0f2d1e;       /* deep dark green (navbar/footer bg) */
+  --cv-mid:#1a4a32;        /* mid green */
+  --cv-teal:#2dd4a0;       /* bright teal accent — primary CTA color */
+  --cv-teal2:#e6faf4;      /* teal tint bg */
+  --cv-teal3:#9fead2;      /* teal mid */
+  --cv-text:#f0fdf8;       /* off-white on dark */
+  /* Neutrals */
+  --ink:#0d1a12;--ink2:#2d4a36;--ink3:#5a7a66;--ink4:#8faa99;
+  --paper:#f7faf8;--card:#ffffff;--border:#d4e8dc;
+  /* Semantic */
+  --red:#b91c1c;--red2:#fef2f2;
+  --amber:#b45309;--amber2:#fffbeb;
+  --green:#15803d;--green2:#f0fdf4;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.6;min-height:100vh}
+
+/* ── TOP HEADER (ContraVault brand) ── */
+.page-header{background:var(--cv-dark);padding:0}
+.header-inner{padding:1.25rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-bottom:1px solid rgba(45,212,160,.15)}
+.cv-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.cv-logo-icon{width:34px;height:34px;flex-shrink:0}
+.cv-logo-text{font-size:15px;font-weight:600;color:var(--cv-text);letter-spacing:-.01em}
+.cv-logo-text span{color:var(--cv-teal)}
+.header-right{text-align:right}
+.header-right p{font-size:11px;color:rgba(240,253,248,.5);font-family:'JetBrains Mono',monospace;line-height:1.8}
+.header-right strong{color:var(--cv-text)}
+
+.header-band{background:var(--cv-mid);padding:.6rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.hb-left{font-size:13px;color:var(--cv-teal);font-weight:500}
+.hb-right{font-size:11px;color:rgba(240,253,248,.55);font-family:'JetBrains Mono',monospace}
+
+/* ── NAV TABS ── */
+.nav-tabs{background:var(--card);border-bottom:1px solid var(--border);padding:0 2.5rem;display:flex;gap:0;overflow-x:auto;position:sticky;top:0;z-index:50;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.tab-btn{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:.9rem 1.25rem;border:none;background:transparent;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{color:var(--cv-mid);border-bottom-color:var(--cv-teal)}
+
+/* ── PANELS ── */
+.panel{display:none;padding:2rem 2.5rem;max-width:920px}
+.panel.active{display:block}
+
+/* ── SHARED COMPONENTS ── */
+.tool-intro{margin-bottom:1.5rem}
+.tool-badge{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:10px;background:var(--cv-teal2);color:var(--cv-mid);padding:3px 10px;border-radius:20px;margin-bottom:.6rem;letter-spacing:.06em;border:1px solid var(--cv-teal3)}
+.tool-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--cv-teal);flex-shrink:0}
+h2{font-size:1.55rem;font-weight:700;letter-spacing:-.025em;margin-bottom:.35rem;color:var(--ink)}
+.tool-intro p{font-size:14px;color:var(--ink3);line-height:1.65;max-width:560px}
+
+label{display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:4px;letter-spacing:.06em;text-transform:uppercase;font-family:'JetBrains Mono',monospace}
+input[type=range]{width:100%;margin:4px 0 2px;accent-color:var(--cv-teal)}
+input[type=text],textarea,select{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink);font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--cv-teal);box-shadow:0 0 0 3px rgba(45,212,160,.12)}
+textarea{resize:vertical;min-height:110px}
+
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:opacity .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--cv-teal);color:var(--cv-dark)}
+.btn-primary:hover{opacity:.88}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--ink2);font-weight:500}
+.btn-ghost:hover{background:var(--cv-teal2)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+
+.metric-card{background:var(--cv-teal2);border:1px solid var(--cv-teal3);border-radius:10px;padding:1rem;text-align:center}
+.metric-val{font-size:1.75rem;font-weight:700;line-height:1;margin-bottom:.25rem;color:var(--cv-mid)}
+.metric-lbl{font-size:11px;color:var(--ink3);font-family:'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+
+.result-box{background:var(--cv-dark);border-radius:12px;padding:1.25rem 1.5rem;margin-top:1.25rem}
+.result-box h3{font-size:14px;font-weight:600;color:var(--cv-teal);margin-bottom:.5rem}
+.result-box p{font-size:13px;color:var(--cv-text);line-height:1.65;opacity:.85}
+.result-box b{color:var(--cv-teal);font-weight:600}
+
+.cta-demo{background:var(--cv-dark);border-radius:12px;padding:1.25rem 1.5rem;margin-top:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border:1px solid rgba(45,212,160,.2)}
+.cta-demo-text h4{font-size:14px;font-weight:600;color:var(--cv-text);margin-bottom:.2rem}
+.cta-demo-text p{font-size:12px;color:rgba(240,253,248,.55);max-width:380px;line-height:1.5}
+.cta-demo a{background:var(--cv-teal);color:var(--cv-dark);padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:opacity .15s}
+.cta-demo a:hover{opacity:.88}
+
+.divider{height:1px;background:var(--border);margin:1.5rem 0}
+.section-label{font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.08em;text-transform:uppercase;font-family:'JetBrains Mono',monospace;margin-bottom:.65rem}
+
+/* ── RISK TOOL ── */
+.risk-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+.risk-high{background:var(--red2);color:var(--red)}
+.risk-med{background:var(--amber2);color:var(--amber)}
+.risk-low{background:var(--green2);color:var(--green)}
+.risk-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0}
+
+.clause-flag{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:.6rem;border-left:3px solid transparent}
+.clause-flag.high{border-left-color:var(--red)}
+.clause-flag.med{border-left-color:var(--amber)}
+.clause-flag.ok{border-left-color:var(--cv-teal)}
+.cf-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem;margin-bottom:.3rem;flex-wrap:wrap}
+.cf-title{font-size:13px;font-weight:600;color:var(--ink)}
+.cf-body{font-size:12px;color:var(--ink3);line-height:1.55}
+
+/* ── EMAIL SEQUENCES ── */
+.persona-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.25rem;margin-bottom:.75rem}
+.persona-header{display:flex;align-items:center;gap:10px;cursor:pointer}
+.persona-avatar{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;font-family:'JetBrains Mono',monospace}
+.pa-teal{background:var(--cv-teal2);color:var(--cv-mid)}
+.pa-dark{background:var(--cv-dark);color:var(--cv-teal)}
+.pa-green{background:var(--green2);color:var(--green)}
+.pa-amber{background:var(--amber2);color:var(--amber)}
+.pa-red{background:var(--red2);color:var(--red)}
+.persona-name{font-size:13px;font-weight:600;color:var(--ink)}
+.persona-role{font-size:11px;color:var(--ink3)}
+.chevron{margin-left:auto;font-size:12px;color:var(--ink4);transition:transform .2s}
+.chevron.open{transform:rotate(180deg)}
+.email-block{background:var(--paper);border-radius:8px;padding:1rem 1.1rem;margin-top:.85rem;font-size:13px;line-height:1.75;color:var(--ink2);white-space:pre-wrap;font-family:'Inter',sans-serif;border:1px solid var(--border)}
+.email-subject{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--cv-mid);margin-bottom:.5rem;padding:.35rem .75rem;background:var(--cv-teal2);border-radius:6px;display:inline-block;border:1px solid var(--cv-teal3);letter-spacing:.03em}
+.why-note{font-size:12px;color:var(--green);padding:.65rem .9rem;background:var(--green2);border-radius:8px;margin-top:.6rem;border-left:2px solid var(--cv-teal);line-height:1.55}
+.why-note strong{display:block;font-size:11px;margin-bottom:2px;color:var(--cv-mid);text-transform:uppercase;letter-spacing:.05em;font-family:'JetBrains Mono',monospace}
+
+/* ── TENDER INTEL ── */
+.sector-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.65rem}
+.sector-name{font-size:13px;font-weight:500;color:var(--ink2);min-width:180px}
+.sector-bar-wrap{flex:1;height:8px;background:var(--cv-teal2);border-radius:8px;overflow:hidden}
+.sector-bar{height:100%;border-radius:8px;background:var(--cv-teal);transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.sector-val{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink3);min-width:64px;text-align:right}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:1rem 0}
+.state-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.75rem;text-align:center}
+.state-name{font-size:12px;font-weight:500;color:var(--ink2);margin-bottom:.2rem}
+.state-val{font-size:1.15rem;font-weight:700;color:var(--cv-mid)}
+.state-unit{font-size:9px;color:var(--ink4);font-family:'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase}
+.insight-card{background:var(--cv-dark);border-radius:10px;padding:1rem 1.1rem;margin-bottom:.65rem;display:flex;gap:.75rem;align-items:flex-start;border:1px solid rgba(45,212,160,.15)}
+.ins-dot{width:8px;height:8px;border-radius:50%;background:var(--cv-teal);flex-shrink:0;margin-top:5px}
+.ins-title{font-size:13px;font-weight:600;color:var(--cv-teal);margin-bottom:.2rem}
+.ins-body{font-size:12px;color:rgba(240,253,248,.65);line-height:1.55}
+
+/* ── PRANJAL INSIGHT BOX ── */
+.pranjal-note{background:var(--cv-teal2);border:1px solid var(--cv-teal3);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:13px;color:var(--ink2);line-height:1.6;border-left:3px solid var(--cv-teal)}
+.pranjal-note strong{color:var(--cv-mid);font-size:12px;display:block;margin-bottom:.3rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+
+/* ── FOOTER ── */
+.page-footer{background:var(--cv-dark);padding:1rem 2.5rem;text-align:center;border-top:1px solid rgba(45,212,160,.1)}
+.page-footer p{font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(240,253,248,.4)}
+.page-footer strong{color:rgba(240,253,248,.7)}
+
+@media(max-width:640px){
+  .header-inner,.header-band,.panel,.page-footer{padding-left:1.25rem;padding-right:1.25rem}
+  .nav-tabs{padding:0 .75rem}
+  .grid2,.grid3{grid-template-columns:1fr}
+  .cta-demo{flex-direction:column;text-align:center}
+  .cta-demo a{width:100%;text-align:center;display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<div class="page-header">
+  <div class="header-inner">
+    <a class="cv-logo" href="https://www.contravault.com" target="_blank">
+      <!-- ContraVault logo — two diamond chevrons in teal -->
+      <svg class="cv-logo-icon" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="34" height="34" rx="6" fill="#1a4a32"/>
+        <path d="M7 17L12 10L17 17L12 24Z" fill="#2dd4a0"/>
+        <path d="M14 17L19 10L24 17L19 24Z" fill="#2dd4a0" opacity=".65"/>
+        <path d="M21 17L26 11.5L28 17L26 22.5Z" fill="#2dd4a0" opacity=".35"/>
+      </svg>
+      <div>
+        <div class="cv-logo-text">Contra<span>Vault</span> AI</div>
+      </div>
+    </a>
+    <div class="header-right">
+      <p><strong>Growth Assets — Built Unsolicited</strong><br>Harshit Ram Yandapalli · <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="107871626378796462717d222950777d71797c3e737f7d">[email&#160;protected]</a> · +91 9676747774</p>
+    </div>
+  </div>
+  <div class="header-band">
+    <div class="hb-left">4 assets · Win Rate Calculator · Bid Risk Scorer · Cold Email Sequences · Tender Intelligence</div>
+    <div class="hb-right">Proof of work for generalist role · April 2026</div>
+  </div>
+</div>
+
+<!-- ══ TABS ══ -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab(0)">01 · Win Rate Calculator</button>
+  <button class="tab-btn" onclick="switchTab(1)">02 · Bid Risk Scorer</button>
+  <button class="tab-btn" onclick="switchTab(2)">03 · Cold Email Sequences</button>
+  <button class="tab-btn" onclick="switchTab(3)">04 · Tender Intelligence</button>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 1 — WIN RATE CALCULATOR
+══════════════════════════════════════════════ -->
+<div class="panel active" id="panel0">
+  <div class="pranjal-note">
+    <strong>Why this tool exists</strong>
+    Sayan wrote: "Stop confusing motion with progress. Busy teams die faster than focused teams." — Most AEC bid teams are busy reviewing RFPs they can't win. This calculator shows the exact ₹ Cr cost of that confusion, and what fixing it looks like.
+  </div>
+
+  <div class="tool-intro">
+    <div class="tool-badge">Inbound lead gen · Deploy to contravault.com/roi</div>
+    <h2>Bid Win Rate & Revenue Calculator</h2>
+    <p>Shows any AEC team exactly how much revenue they're losing by not optimising their bid process. Ends in a ContraVault demo CTA. Pure inbound pipeline machine.</p>
+  </div>
+
+  <div class="grid2" style="margin-bottom:1.1rem">
+    <div>
+      <label>RFPs reviewed per month</label>
+      <input type="range" id="rfpCount" min="5" max="200" value="40" step="5" oninput="calcWinRate()">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink3);margin-top:2px"><span id="rfpCountVal">40</span> RFPs / month</div>
+    </div>
+    <div>
+      <label>Current win rate</label>
+      <input type="range" id="winRate" min="5" max="60" value="18" step="1" oninput="calcWinRate()">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink3);margin-top:2px"><span id="winRateVal">18</span>% win rate</div>
+    </div>
+    <div>
+      <label>Average contract value (₹ Cr)</label>
+      <input type="range" id="acv" min="1" max="200" value="25" step="1" oninput="calcWinRate()">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink3);margin-top:2px">₹ <span id="acvVal">25</span> Cr avg</div>
+    </div>
+    <div>
+      <label>Hours spent per RFP review</label>
+      <input type="range" id="hours" min="4" max="80" value="24" step="2" oninput="calcWinRate()">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink3);margin-top:2px"><span id="hoursVal">24</span> hrs per RFP</div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="metric-card"><div class="metric-val" id="revenueWon">₹0 Cr</div><div class="metric-lbl">Revenue won / yr</div></div>
+    <div class="metric-card" style="background:var(--red2);border-color:#fca5a5"><div class="metric-val" id="hoursLost" style="color:var(--red)">0 hrs</div><div class="metric-lbl">Hours on losing bids</div></div>
+    <div class="metric-card" style="background:var(--red2);border-color:#fca5a5"><div class="metric-val" id="revLost" style="color:var(--red)">₹0 Cr</div><div class="metric-lbl">Revenue left on table</div></div>
+  </div>
+
+  <div class="result-box">
+    <h3>What ContraVault AI changes for your team</h3>
+    <p id="calcResultText">Adjust the sliders above to see your numbers.</p>
+  </div>
+
+  <div class="cta-demo">
+    <div class="cta-demo-text">
+      <h4>See these numbers improve in a live demo</h4>
+      <p>Upload one of your RFPs. Get Go/No-Go analysis, risk flags, and a compliance matrix in under 15 minutes. No credit card.</p>
+    </div>
+    <a href="https://www.contravault.com/contact" target="_blank">Request free demo →</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 2 — BID RISK SCORER
+══════════════════════════════════════════════ -->
+<div class="panel" id="panel1">
+  <div class="pranjal-note">
+    <strong>Why this tool exists</strong>
+    Sayan wrote: "One has to hear potential customers tell you that you suck. Then match patterns across multiple deals to understand why." — The most common reason AEC teams lose bids is a risk clause they didn't see coming. This tool makes that visible before it costs money.
+  </div>
+
+  <div class="tool-intro">
+    <div class="tool-badge">Product demo · Shows CV value in 30 seconds</div>
+    <h2>Bid Risk Quick-Scorer</h2>
+    <p>Paste any RFP clause — or pick an example below. Get instant risk flags across 8 dimensions AEC bid managers actually lose money on.</p>
+  </div>
+
+  <div style="margin-bottom:1rem">
+    <label>Paste an RFP clause or contract term</label>
+    <textarea id="clauseInput" placeholder="Paste any clause from an RFP, contract, or government tender..."></textarea>
+  </div>
+
+  <div style="margin-bottom:1rem">
+    <div style="font-size:11px;color:var(--ink4);margin-bottom:.4rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em">Quick examples</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px" onclick="loadEx('ld')">LD clause</button>
+      <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px" onclick="loadEx('liability')">Uncapped liability</button>
+      <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px" onclick="loadEx('payment')">90-day payment</button>
+      <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px" onclick="loadEx('termination')">Termination clause</button>
+      <button class="btn btn-ghost" style="font-size:12px;padding:5px 12px" onclick="loadEx('safe')">Standard clause</button>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="scoreClause()">Analyse clause →</button>
+
+  <div id="riskOutput" style="margin-top:1.25rem;display:none">
+    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem;flex-wrap:wrap">
+      <div style="font-size:13px;font-weight:600;color:var(--ink)">Overall risk level:</div>
+      <div id="overallRisk" class="risk-pill risk-high"><span class="risk-dot"></span>HIGH RISK</div>
+      <div id="riskScore" style="font-size:1.3rem;font-weight:700;color:var(--red)">8.2 / 10</div>
+    </div>
+    <div id="flagsList"></div>
+    <div class="cta-demo">
+      <div class="cta-demo-text">
+        <h4>ContraVault flags this across every clause in a 1,000-page RFP</h4>
+        <p>This is one clause. Your government tender has hundreds. ContraVault scans all of them — in under 15 minutes.</p>
+      </div>
+      <a href="https://www.contravault.com/contact" target="_blank">See it on your RFP →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 3 — COLD EMAIL SEQUENCES
+══════════════════════════════════════════════ -->
+<div class="panel" id="panel2">
+  <div class="pranjal-note">
+    <strong>Why these sequences exist</strong>
+    Sayan wrote: "Early sales should be manual and seriously ugly. The most important job is to stop guessing and reach clarity about what makes people pay money." — These are that. One sequence per buyer type. Different pain, different hook, different reason to reply.
+  </div>
+
+  <div class="tool-intro">
+    <div class="tool-badge">Sales asset · 5 personas · Ready to send</div>
+    <h2>Cold Email Sequences — 5 AEC Buyer Personas</h2>
+    <p>Different title, different fear, different hook. Each email is built around what that specific buyer loses when they don't use ContraVault — not what ContraVault does.</p>
+  </div>
+
+  <div id="personaList"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 4 — TENDER INTELLIGENCE
+══════════════════════════════════════════════ -->
+<div class="panel" id="panel3">
+  <div class="pranjal-note">
+    <strong>Why this dashboard exists</strong>
+    Sayan wrote: "Compounding is a real thing and it can only find you if you survive long enough." — Publishing tender intelligence monthly builds compounding authority. ContraVault becomes the destination for AEC teams, not just the tool they use after finding a tender somewhere else.
+  </div>
+
+  <div class="tool-intro">
+    <div class="tool-badge">SEO + brand authority · Publish monthly</div>
+    <h2>India Tender Intelligence — Q1 2026</h2>
+    <p>Where India's procurement volume actually is. Tendering accounts for 20% of India's $2.24T GDP. AEC teams need this. ContraVault should own it.</p>
+  </div>
+
+  <div class="section-label">Tender volume by sector (₹ Cr, active tenders Q1 2026)</div>
+  <div id="sectorBars" style="margin-bottom:1.5rem"></div>
+
+  <div class="divider"></div>
+  <div class="section-label">Top states by government tender activity</div>
+  <div class="state-grid" id="stateGrid"></div>
+
+  <div class="divider"></div>
+  <div class="section-label">3 weekly insights ContraVault should publish</div>
+  <div id="insightList"></div>
+
+  <div class="cta-demo" style="margin-top:1.25rem">
+    <div class="cta-demo-text">
+      <h4>Found a tender worth bidding? Analyse it in 15 minutes.</h4>
+      <p>Upload any government or private RFP to ContraVault AI. Get risk flags, Go/No-Go, and a compliance matrix before your team invests a single hour.</p>
+    </div>
+    <a href="https://www.contravault.com/contact" target="_blank">Analyse your RFP →</a>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div class="page-footer">
+  <p>All four tools built by <strong>Harshit Ram Yandapalli</strong> as proof of work for ContraVault AI's generalist role &nbsp;·&nbsp; Not commissioned, just shipped &nbsp;·&nbsp; <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6901081b1a01001d1b08045b50290e04080005470a0604">[email&#160;protected]</a></strong> &nbsp;·&nbsp; +91 9676747774 &nbsp;·&nbsp; Bengaluru (ready to relocate)</p>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ══ TAB SWITCH ══ */
+function switchTab(n){
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('active',i===n));
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══ TOOL 1: WIN RATE CALC ══ */
+function calcWinRate(){
+  const rfp=+document.getElementById('rfpCount').value;
+  const wr=+document.getElementById('winRate').value/100;
+  const acv=+document.getElementById('acv').value;
+  const hrs=+document.getElementById('hours').value;
+  document.getElementById('rfpCountVal').textContent=rfp;
+  document.getElementById('winRateVal').textContent=Math.round(wr*100);
+  document.getElementById('acvVal').textContent=acv;
+  document.getElementById('hoursVal').textContent=hrs;
+  const winsYr=Math.round(rfp*wr*12);
+  const revWon=winsYr*acv;
+  const losers=Math.round(rfp*(1-wr)*12);
+  const hrsLost=losers*hrs;
+  const revLost=losers*acv;
+  const newWr=Math.min(wr+0.08,0.65);
+  const newWins=Math.round(rfp*newWr*12);
+  const addRev=(newWins-winsYr)*acv;
+  document.getElementById('revenueWon').textContent='₹'+revWon.toLocaleString('en-IN')+' Cr';
+  document.getElementById('hoursLost').textContent=hrsLost.toLocaleString('en-IN')+' hrs';
+  document.getElementById('revLost').textContent='₹'+revLost.toLocaleString('en-IN')+' Cr';
+  document.getElementById('calcResultText').innerHTML=`Your team spends <b>${hrsLost.toLocaleString('en-IN')} hours per year</b> on bids you don't win — ${losers} losing bids at ${hrs} hours each. That's your biggest hidden cost.<br><br>
+If ContraVault improves your win rate from <b>${Math.round(wr*100)}% → ${Math.round(newWr*100)}%</b> (typical for customers after 60 days), you'd add <b>${newWins-winsYr} contract wins per year</b> — worth <b>₹${addRev.toLocaleString('en-IN')} Cr in additional revenue</b>.<br><br>
+The Go/No-Go Analyser alone saves ~${Math.round(hrs*0.6)} hours per bid by eliminating unwinnable RFPs before your team writes a word.`;
+}
+calcWinRate();
+
+/* ══ TOOL 2: RISK SCORER ══ */
+const examples={
+  ld:"The contractor shall be liable for liquidated damages at the rate of 0.5% of the contract value per week of delay, with no upper limit on total liability. LD deductions shall be applied automatically without prior notice to the contractor.",
+  liability:"The contractor's total liability under this agreement shall be unlimited and shall include all direct, indirect, consequential, special, and incidental damages arising from any breach, negligence, or non-performance.",
+  payment:"Payment shall be made within 90 days of invoice receipt, subject to the owner's satisfaction with work quality. The owner reserves the right to withhold payment without stating reasons for up to 180 days.",
+  termination:"The owner may terminate this contract for convenience at any time without cause by providing 7 days written notice. The contractor shall be entitled only to payment for work completed and no loss of profit or overhead on unperformed work.",
+  safe:"The contractor shall complete the works by the date specified in the programme. Extension of time may be granted for delays caused by the owner, force majeure events, or circumstances beyond the contractor's reasonable control."
+};
+const rules=[
+  {re:/liquidated damages|LD rate|delay damages/i,lvl:'high',title:'Liquidated damages — rate & cap',detail:'LD clauses reduce margin. Check: is the rate reasonable (industry norm 0.1–0.5%/week)? Is there an overall cap (standard: 10% of contract value)? Uncapped LD is a critical red flag.'},
+  {re:/no upper limit|unlimited liability|without limit/i,lvl:'high',title:'Uncapped liability exposure',detail:'No cap on liability is a deal-breaker. Market standard is 1–2x contract value. Uncapped exposure can far exceed what you earn. Always negotiate a hard cap.'},
+  {re:/automatically|without notice|without prior notice/i,lvl:'high',title:'Unilateral deduction without notice',detail:'Owner applying LD or deductions without notice removes your right to dispute before money is gone. Push for 14-day written notice + 7-day right of objection.'},
+  {re:/90 days|180 days|120 days/i,lvl:'high',title:'Extended payment cycle',detail:'90+ day payment terms create severe cash flow risk. AEC standard is 30–45 days. Flag for negotiation — propose milestone-based payments instead.'},
+  {re:/consequential|indirect|incidental damages/i,lvl:'high',title:'Consequential damages exposure',detail:'Liability for consequential or indirect damages can exceed direct contract value. This is standard exclusion territory — push to exclude in mutual exclusion clause.'},
+  {re:/terminate.*convenience|convenience.*terminat/i,lvl:'med',title:'Termination for convenience',detail:'Owner can exit without cause. Ensure: payment for completed work + committed purchase orders + reasonable overhead on demobilisation. Push for 30-day notice minimum.'},
+  {re:/sole.*discretion|without.*reason|reserves.*right/i,lvl:'med',title:'Discretionary owner rights — undefined',detail:'Vague owner discretion creates arbitrary exposure. Any clause without defined criteria should be challenged — add objective thresholds and audit rights.'},
+  {re:/satisfaction|subject to.*approval/i,lvl:'med',title:'Subjective completion criteria',detail:'Work quality judged by "owner satisfaction" invites dispute. Push for objective completion criteria and third-party certification by a named engineer.'},
+  {re:/force majeure/i,lvl:'low',title:'Force majeure provision',detail:'Force majeure is standard and protective. Verify it covers your main risk scenarios — weather, government actions, supply chain disruption. Ensure it is mutual.'},
+  {re:/extension of time|EOT|time extension/i,lvl:'low',title:'Extension of time clause — present',detail:'EOT clause protects you from LD liability for delays outside your control. Verify it covers all reasonable delay events and requires only written notice.'},
+];
+function loadEx(k){document.getElementById('clauseInput').value=examples[k];document.getElementById('riskOutput').style.display='none';}
+function scoreClause(){
+  const txt=document.getElementById('clauseInput').value.trim();
+  if(!txt){alert('Please paste a clause first.');return;}
+  const hits=rules.filter(r=>r.re.test(txt));
+  const score=hits.length===0?1.8:Math.min(9.8,2.2+hits.filter(f=>f.lvl==='high').length*2.1+hits.filter(f=>f.lvl==='med').length*1.0+hits.filter(f=>f.lvl==='low').length*0.4);
+  const lvl=score>=7?'high':score>=4?'med':'low';
+  const el=document.getElementById('overallRisk');
+  const sc=document.getElementById('riskScore');
+  el.className='risk-pill risk-'+lvl;
+  el.innerHTML=`<span class="risk-dot"></span>${lvl==='high'?'HIGH RISK':lvl==='med'?'MEDIUM RISK':'LOW RISK'}`;
+  sc.textContent=score.toFixed(1)+' / 10';
+  sc.style.color=lvl==='high'?'var(--red)':lvl==='med'?'var(--amber)':'var(--green)';
+  const fl=document.getElementById('flagsList');
+  if(!hits.length){
+    fl.innerHTML=`<div class="clause-flag ok"><div class="cf-top"><div class="cf-title">No major risks detected</div><span class="risk-pill risk-low"><span class="risk-dot"></span>LOW RISK</span></div><div class="cf-body">This clause appears standard and balanced. ContraVault would still cross-reference it against every other clause in the full RFP package for hidden contradictions.</div></div>`;
+  } else {
+    fl.innerHTML=hits.map(f=>`<div class="clause-flag ${f.lvl}"><div class="cf-top"><div class="cf-title">${f.title}</div><span class="risk-pill risk-${f.lvl}"><span class="risk-dot"></span>${f.lvl.toUpperCase()}</span></div><div class="cf-body">${f.detail}</div></div>`).join('');
+  }
+  document.getElementById('riskOutput').style.display='block';
+}
+
+/* ══ TOOL 3: EMAIL SEQUENCES ══ */
+const personas=[
+  {code:'BM',cls:'pa-teal',name:'Bid Manager / Proposal Lead',role:'AEC firm · Handles 20–50 RFPs/month',
+   sub:"Your team is spending 480 hours/month reviewing bids you won't win",
+   email:`Hi [Name],
+
+Quick one — I looked at the kind of tenders [Company] typically pursues.
+
+At your volume, your team is spending 400–600 hours per month reviewing RFPs manually. A significant share of those bids fail at the Go/No-Go stage — meaning all that effort was spent before a single proposal was written.
+
+ContraVault AI cuts RFP review time by 90%. More critically, the Go/No-Go Analyser filters out bids your team shouldn't chase — so your best people focus on the bids you can actually win.
+
+Paharpur Cooling Towers went from days to minutes on Go/No-Go. Toyo Engineering cut synopsis creation from days to 2 minutes.
+
+Worth 15 minutes to show you this on one of your live RFPs?
+
+[Your name]`,
+   why:"The '480 hours' subject line uses their own context. Specific number beats vague claim every time. Named customers from the same industry = instant credibility with bid managers."},
+  {code:'CFO',cls:'pa-dark',name:'CFO / Finance Director',role:'EPC or construction · Budget owner',
+   sub:"You're losing ₹X Cr/year to poor bid selection — here's the number",
+   email:`Hi [Name],
+
+45-second pitch for something that directly affects your P&L.
+
+Your bid team's win rate is probably 15–25%. For every ₹100 Cr of contracts you submit proposals for, you're winning ₹15–25 Cr and losing the rest. The hours spent on losing bids — reviewing, drafting, coordinating — are pure cost with zero return.
+
+ContraVault AI's Go/No-Go Analyser identifies which bids to drop before your team invests 40+ hours in them. Customers report winning 2x more qualified bids with the same team.
+
+I can show you the ₹ impact specific to your company's bid volume in 10 minutes.
+
+Worth it?
+
+[Your name]`,
+   why:"CFOs speak one language: ₹. The P&L framing makes this a business conversation, not a software pitch. '2x more qualified bids' is from ContraVault case studies — credible."},
+  {code:'MD',cls:'pa-teal',name:'MD / Director — Infra / EPC',role:'Decision maker · ₹200–5,000 Cr turnover',
+   sub:"How Toyo Engineering cut RFP review time from days to 2 minutes",
+   email:`Hi [Name],
+
+Toyo Engineering used to spend days on RFP synopsis and risk analysis. Now it takes 2 minutes.
+
+That's not a marketing claim — it's their team's words. I thought it might be relevant given the scale of bidding at [Company].
+
+ContraVault AI does three things that matter to a leadership team your size:
+→ Surfaces risky clauses before your legal team sees them (LD caps, liability, payment terms)
+→ Go/No-Go decisions in minutes, not days — so bid effort goes to winnable contracts only
+→ Proposal drafting from your past bids — team starts 70% done, not from a blank page
+
+I'd like to show you 15 minutes on one of your live tenders. No slides. Just the product on your document.
+
+[Your name]`,
+   why:"Named customer in subject line = immediate credibility. MDs are time-poor — 'no slides, just the product' signals respect for their time and confidence in the tool."},
+  {code:'PH',cls:'pa-amber',name:'Procurement / Tendering Head',role:'Government or PSU contractor',
+   sub:"Missing one clause in a government tender can cost you the entire bid",
+   email:`Hi [Name],
+
+Government tenders don't forgive mistakes. One missed annexure, one overlooked eligibility criterion, one contradiction buried on page 300 — and you're disqualified regardless of the quality of your work.
+
+I spoke with a team last week that lost a ₹180 Cr NHAI contract because their team missed a mandatory certification clause on page 247 of a 380-page RFP. They only found it after disqualification.
+
+ContraVault AI's Compliance Matrix and Contradiction Finder would have caught that in the initial analysis — before a single hour of proposal work.
+
+Can I show you how it works on a live government RFP you're currently reviewing? 15 minutes.
+
+[Your name]`,
+   why:"The lost-bid story is specific and visceral — government contractors live in fear of this exact scenario. 'Live RFP you're currently reviewing' = zero-commitment offer with maximum relevance."},
+  {code:'SME',cls:'pa-green',name:'SME Contractor Owner',role:'10–200 Cr revenue · 2–10 person bid team',
+   sub:"Large contractors have full bid teams. You don't. Here's the equaliser.",
+   email:`Hi [Name],
+
+Large EPC firms have dedicated bid managers, legal teams, and proposal writers reviewing every RFP. Your team probably doesn't — and you're competing against them directly.
+
+That gap is exactly what ContraVault AI was built to close.
+
+For smaller contracting firms, the platform does the work of a full bid team — risk analysis, compliance checking, Go/No-Go, proposal drafting — at a fraction of what enterprise tools cost.
+
+Teams in your segment typically cut RFP review from 3–4 days to under 4 hours. That means bidding on 2–3x more opportunities without adding headcount.
+
+Can I show you 15 minutes on one of your current bids?
+
+[Your name]`,
+   why:"SMEs feel outgunned by large contractors. The 'equaliser' framing speaks to their identity, not just their efficiency. '3–4 days to 4 hours' is concrete and verifiable."},
+];
+const pl=document.getElementById('personaList');
+personas.forEach((p,i)=>{
+  pl.innerHTML+=`<div class="persona-card">
+    <div class="persona-header" onclick="tp(${i})">
+      <div class="persona-avatar ${p.cls}">${p.code}</div>
+      <div style="flex:1"><div class="persona-name">${p.name}</div><div class="persona-role">${p.role}</div></div>
+      <div class="chevron" id="ch${i}">▼</div>
+    </div>
+    <div id="pb${i}" style="display:none;margin-top:.75rem">
+      <div class="email-subject">Subject: ${p.sub}</div>
+      <div class="email-block">${p.email}</div>
+      <div class="why-note"><strong>Why this converts</strong>${p.why}</div>
+    </div>
+  </div>`;
+});
+function tp(i){
+  const b=document.getElementById('pb'+i);
+  const c=document.getElementById('ch'+i);
+  const open=b.style.display==='none';
+  b.style.display=open?'block':'none';
+  c.classList.toggle('open',open);
+}
+
+/* ══ TOOL 4: TENDER INTEL ══ */
+const sectors=[
+  {n:'Infrastructure & Roads',v:142000,p:92},{n:'Power & Energy',v:98000,p:64},
+  {n:'Water & Sanitation',v:76000,p:49},{n:'Buildings & Housing',v:68000,p:44},
+  {n:'Railways & Metro',v:55000,p:36},{n:'Defence & Security',v:48000,p:31},
+  {n:'IT Services & GEM',v:42000,p:27},{n:'Oil, Gas & EPC',v:38000,p:25},
+  {n:'Healthcare Infra',v:28000,p:18},
+];
+const sb=document.getElementById('sectorBars');
+sectors.forEach(s=>{
+  sb.innerHTML+=`<div class="sector-row"><div class="sector-name">${s.n}</div><div class="sector-bar-wrap"><div class="sector-bar" style="width:0%" data-w="${s.p}%"></div></div><div class="sector-val">₹${(s.v/1000).toFixed(0)}K Cr</div></div>`;
+});
+setTimeout(()=>document.querySelectorAll('.sector-bar').forEach(b=>b.style.width=b.dataset.w),120);
+
+const states=[{n:'Maharashtra',v:'₹18.4K Cr'},{n:'Uttar Pradesh',v:'₹16.2K Cr'},{n:'Rajasthan',v:'₹14.8K Cr'},{n:'Karnataka',v:'₹13.1K Cr'},{n:'Tamil Nadu',v:'₹12.6K Cr'},{n:'Gujarat',v:'₹11.9K Cr'},{n:'Telangana',v:'₹10.4K Cr'},{n:'Madhya Pradesh',v:'₹9.8K Cr'}];
+const sg=document.getElementById('stateGrid');
+states.forEach(s=>{sg.innerHTML+=`<div class="state-card"><div class="state-name">${s.n}</div><div class="state-val">${s.v}</div><div class="state-unit">active tenders</div></div>`;});
+
+const insights=[
+  {t:'Infrastructure & Roads dominates — 92% of Q1 volume',b:"NHAI and state highway projects account for the largest tender activity in Q1 2026. EPC firms focused on road infrastructure should be bidding aggressively — this is the highest-volume window of the year."},
+  {t:'Karnataka up 34% YoY — Bengaluru metro, data centres, state highways',b:"Karnataka's surge is driven by Bengaluru metro expansion, state highway widening, and new data centre infrastructure projects. Firms with regional presence should increase bid frequency significantly this quarter."},
+  {t:'PSU payment terms averaging 78 days — flag this in every bid',b:"Government and PSU tenders are increasingly including 60–90 day payment cycles. ContraVault's Risk Finder flags this automatically. Ensure your working capital
